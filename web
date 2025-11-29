@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Chủ - Website Hiện Đại</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Cấu hình Tailwind cho font Inter và màu sắc cơ bản -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#4f46e5', // Màu tím chủ đạo
+                        'secondary': '#10b981', // Màu xanh phụ
+                        'dark-bg': '#0f172a', // Nền tối
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <!-- Link font Inter từ Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Thiết lập chuyển động mượt mà cho các phần tử */
+        * {
+            transition: all 0.3s ease-in-out;
+        }
+        /* Style cho nút menu mobile */
+        .mobile-menu-icon {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            padding: 4px;
+        }
+        .mobile-menu-icon span {
+            display: block;
+            height: 3px;
+            width: 100%;
+            background: white;
+            border-radius: 9999px;
+            transform-origin: 1px 0px;
+        }
+        .mobile-menu-icon.open span:nth-child(1) {
+            transform: rotate(45deg) translate(2px, 2px);
+        }
+        .mobile-menu-icon.open span:nth-child(2) {
+            opacity: 0;
+        }
+        .mobile-menu-icon.open span:nth-child(3) {
+            transform: rotate(-45deg) translate(2px, -2px);
+        }
+        /* Custom scrollbar style (cho UX tốt hơn trên desktop) */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4f46e5;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800 antialiased">
+
+    <!-- 1. HEADER & NAVIGATION (MENU) -->
+    <header class="sticky top-0 z-50 shadow-lg bg-dark-bg/95 backdrop-blur-sm">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="#" class="flex-shrink-0 text-xl font-bold text-white tracking-wider rounded-lg p-1 hover:text-primary transition duration-300">
+                    ACME
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#trang-chu" class="text-white hover:text-primary px-3 py-2 rounded-md font-medium transition duration-200">Trang Chủ</a>
+                    <a href="#su-kien" class="text-white hover:text-primary px-3 py-2 rounded-md font-medium transition duration-200">Sự Kiện</a>
+                    <a href="#dich-vu" class="text-white hover:text-primary px-3 py-2 rounded-md font-medium transition duration-200">Dịch Vụ</a>
+                    <a href="#lien-he" class="text-white bg-primary/80 hover:bg-primary px-4 py-2 rounded-full font-medium shadow-md">Liên Hệ</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-button" class="mobile-menu-icon">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu (Dropdown) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-dark-bg shadow-xl border-t border-gray-700">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 flex flex-col items-center">
+                <a href="#trang-chu" class="text-white hover:bg-gray-700 hover:text-primary block px-3 py-2 rounded-md text-base font-medium w-full text-center">Trang Chủ</a>
+                <a href="#su-kien" class="text-white hover:bg-gray-700 hover:text-primary block px-3 py-2 rounded-md text-base font-medium w-full text-center">Sự Kiện</a>
+                <a href="#dich-vu" class="text-white hover:bg-gray-700 hover:text-primary block px-3 py-2 rounded-md text-base font-medium w-full text-center">Dịch Vụ</a>
+                <a href="#lien-he" class="text-white bg-primary/80 hover:bg-primary block px-3 py-2 rounded-full text-base font-medium mt-2 w-3/4 text-center">Liên Hệ</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION (PHẦN CHÍNH) -->
+    <section id="trang-chu" class="relative bg-white pt-16 pb-24 sm:pt-24 sm:pb-32 lg:pt-32 lg:pb-40 overflow-hidden">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Nội dung chữ -->
+                <div class="text-center lg:text-left">
+                    <h1 class="text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight tracking-tight mb-6 text-gray-900">
+                        <span class="block">Giải Pháp Số</span>
+                        <span class="block text-primary">Cho Tương Lai</span>
+                    </h1>
+                    <p class="text-xl text-gray-600 mb-8 max-w-xl lg:max-w-none mx-auto lg:mx-0">
+                        Chúng tôi giúp doanh nghiệp chuyển đổi số với các dịch vụ thiết kế website, tổ chức sự kiện và tư vấn chiến lược toàn diện.
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center lg:justify-start space-y-4 sm:space-y-0 sm:space-x-4">
+                        <a href="#dich-vu" class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-full shadow-lg text-white bg-primary hover:bg-indigo-700 transition duration-300 transform hover:scale-105">
+                            Khám Phá Dịch Vụ
+                        </a>
+                        <a href="#lien-he" class="inline-flex items-center justify-center px-8 py-3 border border-gray-300 text-base font-medium rounded-full text-gray-700 bg-white hover:bg-gray-100 transition duration-300 transform hover:scale-105">
+                            Liên Hệ Ngay
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hình ảnh minh họa (Placeholder) -->
+                <div class="hidden lg:flex justify-center">
+                    <!-- Sử dụng placeholder image -->
+                    <img src="https://placehold.co/600x400/4f46e5/ffffff?text=Thi%E1%BA%BFt%20K%E1%BA%BF%20Tuy%E1%BB%87t%20V%E1%BB%9Di" alt="Hình ảnh minh họa website responsive" class="rounded-3xl shadow-2xl transform hover:rotate-2 transition duration-500 ease-in-out">
+                </div>
+            </div>
+        </div>
+        <!-- Hình nền trừu tượng -->
+        <div class="absolute inset-0 opacity-10">
+             [Image of Abstract blue and purple geometric background]
+        </div>
+    </section>
+
+    <!-- 3. FEATURE SECTION (SỰ KIỆN & THÔNG TIN) -->
+    <section id="su-kien" class="py-20 sm:py-24 bg-gray-100">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-extrabold text-gray-900">Các Sự Kiện Sắp Tới</h2>
+                <p class="mt-4 text-xl text-gray-600">Nơi kết nối và chia sẻ kiến thức công nghệ.</p>
+            </div>
+
+            <!-- Grid các sự kiện -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Sự kiện 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition duration-500 transform hover:-translate-y-1">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-full bg-primary text-white mb-4 text-2xl">
+                        💡
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Hội Thảo Chuyển Đổi Số 4.0</h3>
+                    <p class="text-gray-500 text-sm mb-4">Ngày: 20/12/2025 | Địa điểm: TP. Hồ Chí Minh</p>
+                    <p class="text-gray-600">Tìm hiểu về các xu hướng công nghệ mới nhất và cách áp dụng vào mô hình kinh doanh của bạn.</p>
+                    <a href="#" class="mt-4 inline-block text-primary hover:text-indigo-700 font-medium">Đăng ký ngay &rarr;</a>
+                </div>
+
+                <!-- Sự kiện 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition duration-500 transform hover:-translate-y-1">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-full bg-secondary text-white mb-4 text-2xl">
+                        🚀
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Workshop: Xây Dựng Website Responsive</h3>
+                    <p class="text-gray-500 text-sm mb-4">Ngày: 05/01/2026 | Địa điểm: Trực tuyến</p>
+                    <p class="text-gray-600">Thực hành thiết kế UI/UX và lập trình front-end responsive với Tailwind CSS.</p>
+                    <a href="#" class="mt-4 inline-block text-primary hover:text-indigo-700 font-medium">Tìm hiểu thêm &rarr;</a>
+                </div>
+
+                <!-- Sự kiện 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition duration-500 transform hover:-translate-y-1">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-full bg-yellow-500 text-white mb-4 text-2xl">
+                        🤝
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Networking Doanh Nhân Công Nghệ</h3>
+                    <p class="text-gray-500 text-sm mb-4">Ngày: 15/01/2026 | Địa điểm: Hà Nội</p>
+                    <p class="text-gray-600">Cơ hội gặp gỡ, trao đổi kinh nghiệm với các nhà lãnh đạo trong ngành.</p>
+                    <a href="#" class="mt-4 inline-block text-primary hover:text-indigo-700 font-medium">Xem chi tiết &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. FOOTER (CHÂN TRANG & LIÊN HỆ) -->
+    <footer id="lien-he" class="bg-dark-bg text-white py-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 border-b border-gray-700 pb-8 mb-8">
+                <!-- Cột 1: Logo và Mô tả -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-4 text-primary">ACME</h3>
+                    <p class="text-gray-400 text-sm">Cung cấp giải pháp website và sự kiện chuyên nghiệp, nâng tầm thương hiệu của bạn.</p>
+                </div>
+
+                <!-- Cột 2: Đường dẫn nhanh -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-white">Menu</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#trang-chu" class="text-gray-400 hover:text-primary">Trang Chủ</a></li>
+                        <li><a href="#su-kien" class="text-gray-400 hover:text-primary">Sự Kiện</a></li>
+                        <li><a href="#dich-vu" class="text-gray-400 hover:text-primary">Dịch Vụ</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary">Chính Sách</a></li>
+                    </ul>
+                </div>
+
+                <!-- Cột 3: Liên hệ -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-white">Thông Tin Liên Hệ</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li>📧 Email: contact@acme.vn</li>
+                        <li>📞 Điện thoại: (84) 123 456 789</li>
+                        <li>📍 Địa chỉ: 123 Đường Công Nghệ, Quận 1, TP.HCM</li>
+                    </ul>
+                </div>
+
+                <!-- Cột 4: Đăng ký nhận tin -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-white">Đăng Ký Nhận Tin</h4>
+                    <p class="text-sm text-gray-400 mb-3">Nhận các thông tin mới nhất về sự kiện và ưu đãi.</p>
+                    <form onsubmit="handleNewsletter(event)">
+                        <input type="email" placeholder="Nhập email của bạn" class="w-full px-4 py-2 rounded-lg bg-gray-700 text-white border border-gray-600 focus:outline-none focus:border-primary mb-3" required>
+                        <button type="submit" class="w-full bg-primary hover:bg-indigo-700 text-white font-medium py-2 rounded-lg transition duration-300 transform hover:scale-[1.01]">
+                            Đăng Ký
+                        </button>
+                    </form>
+                    <div id="newsletter-message" class="mt-2 text-sm text-center"></div>
+                </div>
+            </div>
+
+            <!-- Bản quyền -->
+            <div class="text-center text-sm text-gray-500 pt-4">
+                &copy; 2025 ACME. Tất cả bản quyền đã được bảo lưu.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript cho tương tác và mobile menu -->
+    <script>
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        // Toggle mobile menu
+        mobileMenuButton.addEventListener('click', () => {
+            const isExpanded = mobileMenuButton.classList.contains('open');
+            if (isExpanded) {
+                // Đóng menu
+                mobileMenu.classList.add('hidden');
+                mobileMenuButton.classList.remove('open');
+                mobileMenuButton.setAttribute('aria-expanded', 'false');
+            } else {
+                // Mở menu
+                mobileMenu.classList.remove('hidden');
+                mobileMenuButton.classList.add('open');
+                mobileMenuButton.setAttribute('aria-expanded', 'true');
+            }
+        });
+
+        // Đóng menu khi click vào một liên kết (đảm bảo UX trên mobile)
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuButton.classList.remove('open');
+                mobileMenuButton.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        // Xử lý đăng ký nhận tin (dùng modal thay cho alert)
+        function handleNewsletter(event) {
+            event.preventDefault(); // Ngăn form submit mặc định
+
+            const messageDiv = document.getElementById('newsletter-message');
+            messageDiv.innerHTML = `<p class="text-secondary">Đăng ký thành công! Cảm ơn bạn đã tham gia.</p>`;
+
+            // Có thể thêm logic gửi dữ liệu đến server tại đây
+
+            // Xóa thông báo sau 3 giây
+            setTimeout(() => {
+                messageDiv.innerHTML = '';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
